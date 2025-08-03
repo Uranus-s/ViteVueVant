@@ -1,0 +1,62 @@
+@import url('reset.less');
+@import url('nprogress.less');
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  background-color: #F1F1F1;
+}
+
+.van-nav-bar {
+  flex-shrink: 0;
+}
+
+.app-content {
+  flex: 1;
+  overflow: auto; /* 如果内容多，可以滚动 */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+// 清除浮动 左右浮动加 clearfix 即可解决高度坍塌问题 尽管基本上flex可以解决大部分问题 不排除有人喜欢用浮动
+.clearfix::after {
+  display: block;
+  clear: both;
+  height: 0;
+  visibility: hidden;
+  content: '';
+}
+
+/* 单行文本溢出 （设置宽度） */
+.oneline-text-cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 多行文本溢出 （设置宽度） */
+.multiline-text-cut {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.van-cell-title {
+  font-family: PingFangSC, PingFang SC;
+  font-weight: 500;
+  font-size: 16px !important;
+  color: rgba(0, 0, 0, 0.85) !important;
+  text-align: left;
+  font-style: normal;
+}
